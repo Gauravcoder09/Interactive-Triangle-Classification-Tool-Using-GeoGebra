@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Interactive Triangle Classification Tool
 
 An educational web application built with React and Vite that helps users learn to classify triangles based on their properties.
@@ -44,6 +43,3 @@ An educational web application built with React and Vite that helps users learn 
     -   **Isosceles**: Two sides are equal.
     -   **Scalene**: No sides are equal.
 3.  Complete the game as fast as you can!
-=======
-# Interactive-Triangle-Classification-Tool-Using-GeoGebra
->>>>>>> 009cef6f5cfdf05b6eb4400b88c6811d554b6a84
