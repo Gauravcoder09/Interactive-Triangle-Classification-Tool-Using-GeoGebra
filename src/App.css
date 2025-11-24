@@ -1,0 +1,890 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #FFFFFF;
+    overflow-x: hidden;
+}
+
+.app {
+    width: 100%;
+    min-height: 100vh;
+    background: #FFFFFF;
+    position: relative;
+    user-select: none;
+}
+
+/* Instructions */
+.instructions {
+    padding: 20px 30px;
+    background: #FFFBF5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #F0F0F0;
+}
+
+.instruction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.timer-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 10px 18px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 15px rgba(30, 60, 114, 0.4),
+        0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.timer-display:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 60, 114, 0.5),
+        0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.timer-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.timer-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(180deg, #FFFFFF 0%, #E0E9FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.instruction-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: #333;
+}
+
+.instruction-item .number {
+    color: #4A90E2;
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.instruction-item .text {
+    color: #4A90E2;
+    font-weight: 400;
+}
+
+.reset-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: #666;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+}
+
+.reset-btn:hover {
+    background: #F0F0F0;
+    transform: rotate(180deg);
+}
+
+.reset-btn svg {
+    display: block;
+}
+
+/* Game Area */
+.game-area {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 120px);
+    min-height: 700px;
+}
+
+/* Ruler with rotation support */
+.ruler-container {
+    position: absolute;
+    z-index: 100;
+    cursor: move;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.ruler-body {
+    display: flex;
+    background: #FFFFFF;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 4px 8px 0px 8px;
+    position: relative;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.ruler-mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 8px;
+    height: 40px;
+    user-select: none;
+    pointer-events: none;
+}
+
+.ruler-mark .tick {
+    background: #333;
+}
+
+.ruler-mark .tick.main {
+    height: 20px;
+    width: 2px;
+}
+
+.ruler-mark .tick.mid {
+    height: 12px;
+    width: 1.5px;
+}
+
+.ruler-mark .tick.small {
+    height: 8px;
+    width: 1px;
+}
+
+.ruler-mark .number {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.ruler-handle {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: #E74C3C;
+    border: 2px solid #C0392B;
+    border-radius: 50%;
+    cursor: grab;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.ruler-handle:active {
+    cursor: grabbing;
+}
+
+/* Triangles */
+.triangle {
+    position: absolute;
+    cursor: grab;
+    transition: transform 0.2s ease;
+}
+
+.triangle:active {
+    cursor: grabbing;
+}
+
+.triangle:hover {
+    transform: scale(1.05);
+}
+
+.triangle svg {
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+/* Category Boxes */
+.category-boxes {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    width: 95%;
+    max-width: 1100px;
+}
+
+.category-container {
+    flex: 1;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.category-box {
+    flex: 1;
+    height: 240px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.category-box.equilateral {
+    background: #B8F3F1;
+}
+
+.category-box.isosceles {
+    background: #F7C8DE;
+}
+
+.category-box.scalene {
+    background: #D4C5F9;
+}
+
+.category-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.category-box h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.category-box .hint {
+    font-size: 14px;
+    color: #666;
+    opacity: 0.7;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* Placed triangles inside boxes */
+.placed-triangles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.placed-triangles svg {
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.15));
+}
+
+/* Checkmarks beside boxes */
+.checkmarks {
+    display: flex;
+    flex-direction: column;
+}
+
+.reset-btn svg {
+    display: block;
+}
+
+/* Game Area */
+.game-area {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 120px);
+    min-height: 700px;
+}
+
+/* Ruler with rotation support */
+.ruler-container {
+    position: absolute;
+    z-index: 100;
+    cursor: move;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.ruler-body {
+    display: flex;
+    background: #FFFFFF;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 4px 8px 0px 8px;
+    position: relative;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.ruler-mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 8px;
+    height: 40px;
+    user-select: none;
+    pointer-events: none;
+}
+
+.ruler-mark .tick {
+    background: #333;
+}
+
+.ruler-mark .tick.main {
+    height: 20px;
+    width: 2px;
+}
+
+.ruler-mark .tick.mid {
+    height: 12px;
+    width: 1.5px;
+}
+
+.ruler-mark .tick.small {
+    height: 8px;
+    width: 1px;
+}
+
+.ruler-mark .number {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.ruler-handle {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: #E74C3C;
+    border: 2px solid #C0392B;
+    border-radius: 50%;
+    cursor: grab;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.ruler-handle:active {
+    cursor: grabbing;
+}
+
+/* Triangles */
+.triangle {
+    position: absolute;
+    cursor: grab;
+    transition: transform 0.2s ease;
+}
+
+.triangle:active {
+    cursor: grabbing;
+}
+
+.triangle:hover {
+    transform: scale(1.05);
+}
+
+.triangle svg {
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+/* Category Boxes */
+.category-boxes {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    width: 95%;
+    max-width: 1100px;
+}
+
+.category-container {
+    flex: 1;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.category-box {
+    flex: 1;
+    height: 240px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.category-box.equilateral {
+    background: #B8F3F1;
+}
+
+.category-box.isosceles {
+    background: #F7C8DE;
+}
+
+.category-box.scalene {
+    background: #D4C5F9;
+}
+
+.category-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.category-box h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.category-box .hint {
+    font-size: 14px;
+    color: #666;
+    opacity: 0.7;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* Placed triangles inside boxes */
+.placed-triangles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.placed-triangles svg {
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.15));
+}
+
+/* Checkmarks beside boxes */
+.checkmarks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.checkmark {
+    width: 32px;
+    height: 32px;
+    background: #4CAF50;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(76, 175, 80, 0.4);
+    animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Ruler with rotation support */
+.ruler-container {
+    position: absolute;
+    z-index: 100;
+    cursor: move;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.ruler-body {
+    display: flex;
+    background: #FFFFFF;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 4px 8px 0px 8px;
+    position: relative;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.ruler-mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 8px;
+    height: 40px;
+    user-select: none;
+    pointer-events: none;
+}
+
+.ruler-mark .tick {
+    background: #333;
+}
+
+.ruler-mark .tick.main {
+    height: 20px;
+    width: 2px;
+}
+
+.ruler-mark .tick.mid {
+    height: 12px;
+    width: 1.5px;
+}
+
+.ruler-mark .tick.small {
+    height: 8px;
+    width: 1px;
+}
+
+.ruler-mark .number {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.ruler-handle {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: #E74C3C;
+    border: 2px solid #C0392B;
+    border-radius: 50%;
+    cursor: grab;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.ruler-handle:active {
+    cursor: grabbing;
+}
+
+/* Triangles */
+.triangle {
+    position: absolute;
+    cursor: grab;
+    transition: transform 0.2s ease;
+}
+
+.triangle:active {
+    cursor: grabbing;
+}
+
+.triangle:hover {
+    transform: scale(1.05);
+}
+
+.triangle svg {
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+/* Category Boxes */
+.category-boxes {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    width: 95%;
+    max-width: 1100px;
+}
+
+.category-container {
+    flex: 1;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.category-box {
+    flex: 1;
+    height: 240px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.category-box.equilateral {
+    background: #B8F3F1;
+    border-color: #A0E3E1;
+}
+
+.category-box.isosceles {
+    background: #F7C8DE;
+    border-color: #E7B8CE;
+}
+
+.category-box.scalene {
+    background: #D4C5F9;
+    border-color: #C4B5E9;
+}
+
+.category-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.category-box h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.category-box .hint {
+    font-size: 14px;
+    color: #666;
+    opacity: 0.7;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* Placed triangles inside boxes */
+.placed-triangles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.placed-triangles svg {
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.15));
+}
+
+/* Success Overlay */
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.success-message {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    padding: 60px 80px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.success-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: bounce 0.8s ease infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.success-message h2 {
+    font-size: 42px;
+    color: #FFFFFF;
+    margin-bottom: 16px;
+    font-weight: 800;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.success-message p {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.success-time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 16px 32px;
+    border-radius: 12px;
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+}
+
+.success-time .time-label {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+}
+
+.success-time .time-value {
+    font-size: 28px;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+    letter-spacing: 2px;
+}
+
+.success-message button {
+    background: #FFFFFF;
+    color: #11998e;
+    border: none;
+    padding: 16px 48px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.success-message button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    background: #F0F0F0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .category-boxes {
+        gap: 20px;
+    }
+
+    .category-box {
+        height: 200px;
+    }
+
+    .triangle svg {
+        width: 100px;
+        height: 90px;
+    }
+
+    .checkmarks {
+        gap: 5px;
+    }
+
+    .checkmark {
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .instructions {
+        padding: 20px;
+    }
+
+    .category-boxes {
+        flex-direction: column;
+        bottom: 10px;
+    }
+
+    .category-container {
+        flex-direction: row;
+    }
+
+    .category-box {
+        height: 120px;
+    }
+
+    .checkmarks {
+        flex-direction: row;
+    }
+}
