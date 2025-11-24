@@ -1,16 +1,45 @@
-# React + Vite
+# Interactive Triangle Classification Tool
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An educational web application built with React and Vite that helps users learn to classify triangles based on their properties.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-   **Interactive Drag-and-Drop**: Drag triangles into the correct category boxes (Equilateral, Isosceles, Scalene).
+-   **Virtual Ruler**: A draggable and rotatable ruler to measure triangle side lengths.
+-   **Real-time Feedback**: Visual cues for correct and incorrect placements.
+-   **Timer**: Tracks how long it takes to classify all triangles.
+-   **Celebration**: Confetti animation upon successful completion!
+-   **Responsive Design**: Works on various screen sizes.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+-   React
+-   Vite
+-   HTML5 Drag and Drop API
+-   Canvas Confetti
+-   CSS3 (Modules & Variables)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1.  Clone the repository:
+    ```bash
+    git clone https://github.com/Gauravcoder09/Interactive-Triangle-Classification-Tool-Using-GeoGebra.git
+    ```
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+3.  Run the development server:
+    ```bash
+    npm run dev
+    ```
+4.  Open your browser at `http://localhost:5173`.
+
+## How to Play
+
+1.  Use the ruler to measure the sides of the triangles.
+2.  Drag each triangle to its corresponding category box:
+    -   **Equilateral**: All sides are equal.
+    -   **Isosceles**: Two sides are equal.
+    -   **Scalene**: No sides are equal.
+3.  Complete the game as fast as you can!
